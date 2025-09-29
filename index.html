@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geoffrey Hinton - 深度学习的架构师</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --section-padding: 2rem;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+        }
+        
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: var(--secondary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            padding: 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            padding: var(--section-padding);
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        h3 {
+            color: var(--dark-color);
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .achievement-card {
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background-color: var(--light-color);
+            border-radius: 0 4px 4px 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .achievement-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .student-card {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .student-name {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .student-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            nav li {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="profile-container">
+            <img src="https://csd.cmu.edu/sites/default/files/2024-10/Geoffrey-Hinton.png" alt="Geoffrey Hinton" class="profile-image">
+            <h1>Geoffrey Hinton</h1>
+            <p class="subtitle">深度学习的架构师 | "神经网络之父"</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <ul>
+                <li><a href="#education">大学学习经历</a></li>
+                <li><a href="#teaching">教学经历</a></li>
+                <li><a href="#achievements">科研成就</a></li>
+                <li><a href="#students">学生介绍</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main>
+        <section id="education">
+            <h2>大学学习经历</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-year">1965-1970</span>
+                    <h3>剑桥大学国王学院</h3>
+                    <p>Geoffrey Hinton最初在剑桥大学攻读物理和化学，但很快便对这些领域失去兴趣。在短暂尝试了建筑学和哲学等专业后，他最终选择了实验心理学，并于1970年获得学士学位。</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <span class="timeline-year">1971-1978</span>
+                    <h3>爱丁堡大学</h3>
+                    <p>在短暂从事木工工作后，对人脑运行机制的好奇心促使他重返学术界。1971年，他进入爱丁堡大学，在克里斯托弗·朗格特-希金斯（Christopher Longuet-Higgins）的指导下研究人工智能，并于1978年获得博士学位。</p>
+                </div>
+            </div>
+            
+            <h3>学术背景</h3>
+            <p>Geoffrey Hinton出生于1947年12月6日，来自英国伦敦温布尔登的一个学术世家。他的曾曾祖父是著名的逻辑学家乔治·布尔（George Boole），其发明的布尔代数为现代计算机科学奠定了基础。</p>
+        </section>
+        
+        <section id="teaching">
+            <h2>教学经历</h2>
+            <p>在获得博士学位后，Hinton在全球多所顶尖学府和研究机构任教，开启了他辉煌的学术生涯。</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>萨塞克斯大学</h3>
+                    <p>博士毕业后的早期教学经历</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>加州大学圣地亚哥分校</h3>
+                    <p>在美国西海岸开展神经网络研究</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>卡内基梅隆大学</h3>
+                    <p>在计算机科学领域顶尖学府任教</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>伦敦大学学院</h3>
+                    <p>担任盖茨比计算神经科学单元（Gatsby Computational Neuroscience Unit）的创始主任</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <span class="timeline-year">1987-2023</span>
+                    <h3>多伦多大学</h3>
+                    <p>自1987年起，Hinton在多伦多大学担任教授，直至2023年退休成为名誉教授。</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <span class="timeline-year">1987</span>
+                    <h3>加拿大高级研究院（CIFAR）</h3>
+                    <p>领导"神经计算与自适应感知"项目</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <span class="timeline-year">2013</span>
+                    <h3>谷歌</h3>
+                    <p>加入谷歌，领导其深度学习团队，将神经网络技术成功应用于谷歌的多项核心服务中。2023年从谷歌离职，以便能够更自由地公开讨论人工智能的潜在风险。</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="achievements">
+            <h2>科研成就</h2>
+            <p>Geoffrey Hinton的研究生涯致力于探索神经网络的奥秘。他的主要研究领域包括神经网络、深度学习、玻尔兹曼机、专家混合系统和亥姆霍兹机。</p>
+            
+            <div class="achievement-card">
+                <h3>反向传播算法</h3>
+                <p>1986年，Hinton与合作者发表了关于反向传播算法的里程碑式论文，证明了该算法在训练多层神经网络中的有效性，为深度学习的崛起奠定了关键的算法基础。</p>
+            </div>
+            
+            <div class="achievement-card">
+                <h3>荣誉与奖项</h3>
+                <ul>
+                    <li>1998年当选为英国皇家学会院士</li>
+                    <li>2018年，与Yann LeCun和Yoshua Bengio共同获得了被誉为"计算机界诺贝尔奖"的图灵奖</li>
+                    <li>2024年，与约翰·J·霍普菲尔德（John J. Hopfield）共同荣获诺贝尔物理学奖，以表彰他们在使用人工神经网络进行机器学习方面的基础性发现和发明</li>
+                </ul>
+            </div>
+            
+            <div class="achievement-card">
+                <h3>对AI风险的关注</h3>
+                <p>尽管在人工智能领域取得了巨大成就，Hinton也对AI的快速发展表示担忧。2023年，他从谷歌离职，以便能够更自由地公开讨论人工智能的潜在风险，如技术滥用、大规模失业以及信息真伪难辨等问题。</p>
+            </div>
+        </section>
+        
+        <section id="students">
+            <h2>桃李满天下：培养的杰出人才</h2>
+            <p>作为一名杰出的导师，Geoffrey Hinton培养了一批在人工智能和深度学习领域取得卓越成就的领军人物。他的学生和博士后研究员在学术界和工业界均产生了深远影响。</p>
+            
+            <h3>博士生</h3>
+            <div class="student-grid">
+                <div class="student-card">
+                    <div class="student-name">伊利亚·苏茨克维（Ilya Sutskever）</div>
+                    <p>OpenAI的联合创始人兼前首席科学家，与Hinton共同开发了著名的AlexNet模型。</p>
+                </div>
+                
+                <div class="student-card">
+                    <div class="student-name">亚历克斯·克里泽夫斯基（Alex Krizhevsky）</div>
+                    <p>AlexNet模型的主要开发者之一，其在图像识别领域的贡献是革命性的。</p>
+                </div>
+                
+                <div class="student-card">
+                    <div class="student-name">鲁斯兰·萨拉库丁诺夫（Ruslan Salakhutdinov）</div>
+                    <p>专注于深度学习和概率图模型研究的知名学者。</p>
+                </div>
+                
+                <div class="student-card">
+                    <div class="student-name">理查德·泽梅尔（Richard Zemel）</div>
+                    <p>现任哥伦比亚大学计算机科学系教授。</p>
+                </div>
+            </div>
+            
+            <h3>博士后研究员</h3>
+            <div class="student-grid">
+                <div class="student-card">
+                    <div class="student-name">扬·乐昆（Yann LeCun）</div>
+                    <p>与Hinton、Bengio同获图灵奖，现为纽约大学教授和Meta首席AI科学家。</p>
+                </div>
+                
+                <div class="student-card">
+                    <div class="student-name">约书亚·本吉奥（Yoshua Bengio）</div>
+                    <p>图灵奖共同获得者，现为蒙特利尔大学教授。</p>
+                </div>
+                
+                <div class="student-card">
+                    <div class="student-name">彼得·戴扬（Peter Dayan）</div>
+                    <p>在计算神经科学领域有重要贡献，现为马克斯·普朗克生物控制论研究所所长。</p>
+                </div>
+                
+                <div class="student-card">
+                    <div class="student-name">马克斯·韦林（Max Welling）</div>
+                    <p>阿姆斯特丹大学教授，在机器学习和计算机视觉领域成就斐然。</p>
+                </div>
+                
+                <div class="student-card">
+                    <div class="student-name">佐宾·加赫拉马尼（Zoubin Ghahramani）</div>
+                    <p>剑桥大学教授，专注于机器学习和统计学研究。</p>
+                </div>
+                
+                <div class="student-card">
+                    <div class="student-name">亚历克斯·格雷夫斯（Alex Graves）</div>
+                    <p>慕尼黑工业大学教授，研究方向包括递归神经网络和深度学习。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Geoffrey Hinton - 深度学习的架构师</p>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 60,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add active class to nav items on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = '#' + section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.style.borderBottom = link.getAttribute('href') === currentSection ? 
+                    '2px solid var(--primary-color)' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
